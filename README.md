@@ -32,3 +32,7 @@ The three failures are load-bearing on each other. You cannot fix governance wit
 ## License
 
 Creative Commons Attribution 4.0 International
+
+## Versions
+
+Current version: 2.0 (December 2026). Version 1.0 (May 2026) is preserved unchanged at [versions/STRATEGY-v1.0.md](./versions/STRATEGY-v1.0.md).
