@@ -1,92 +1,105 @@
 # The Integrated Strategy: Platform, Organization, Governance
 
-**Brian Pelow · May 2026**
+**Brian Pelow &middot; Version 2.0 &middot; December 2026**
+
+*Version 1.0 (May 2026) is preserved unchanged at [versions/STRATEGY-v1.0.md](./versions/STRATEGY-v1.0.md). The changes in this version are listed at the end.*
 
 ---
 
-Most regulated institutions will not fail at AI because they chose the wrong model. They will fail because they never built the organization, the infrastructure, or the record that makes AI deployable at all.
+Regulated institutions that fail at AI will rarely fail because they picked the wrong model. They will fail because they never built the organization, the infrastructure and the record that let AI run in production and stand up to examination.
 
-This is the insight that connects three bodies of work developed over the past year — a technology strategy thesis, an engineering operating model, and an AI governance framework. Each can be read independently. Together they form a single argument about what it actually takes to win the AI era in regulated industries, and why most organizations are losing it before they have started.
-
----
-
-## The Three Failures
-
-The data on AI in regulated industries is consistent and clarifying. Only 28% of AI initiatives in infrastructure and operations meet ROI expectations. In banking, just 32% of institutions report revenue growth from AI investment. Half of the institutions that underperform cite governance and compliance barriers as the primary constraint.
-
-These are not technology failures. They are organizational failures, infrastructure failures, and governance failures — in that order, for compounding reasons.
-
-**The infrastructure failure.** Organizations are attempting to deploy AI on top of platform infrastructure that was never designed to support it. Narrative compliance controls that cannot be evaluated by an agent at 2:00 AM. Change management processes that require human review cycles measured in days. Deployment pipelines with no automated policy enforcement. Audit trails assembled by hand after the fact. The model is the least of the problem. The platform is the problem.
-
-**The organizational failure.** The engineering organizations being asked to deploy AI were designed for a world where productivity scales with headcount, compliance is a boundary function, and the core engineering skill is technical execution. None of those assumptions hold in the agentic era. The organizations that win will be smaller, denser, and organized around domain judgment rather than technical craft. The organizations that lose will be the ones that added AI tools to the engineering model they already had and wondered why the output did not change.
-
-**The governance failure.** Every AI system making a consequential decision in a regulated environment will eventually be asked to answer one question: show me exactly what happened. The organization that cannot answer that question — cannot replay the decision, identify the exact model, reconstruct the exact input, produce the complete output record — is not in a compliance problem. It is in an existential one. The regulator, the plaintiff's attorney, the board, and the acquirer will all ask the same question. The answer determines whether the organization survives what comes next.
+I made that argument in May across a technology thesis, an operating model and a governance framework. It holds, and the reasons for it have changed. Regulators have stepped back from AI, agents have moved from writing code to taking actions, and the tooling I built to prove the argument has taught me more about where governance breaks than the writing did.
 
 ---
 
-## The Sequence
+## Regulators Retreated, Agents Advanced, and the Portfolio Talked Back
 
-The three failures are not independent. They are sequential. And the sequence matters.
+**The supervisory floor moved down.** In April the Federal Reserve, OCC and FDIC replaced SR 11-7 with SR 26-2 (OCC Bulletin 2026-13). The new guidance narrows the definition of a model and states that generative and agentic AI models are outside its scope, with a request for information on AI still to come. In July the EU adopted the Digital Omnibus, moving high-risk AI obligations to December 2027 for stand-alone systems and August 2028 for systems embedded in regulated products. Colorado replaced its AI Act with a narrower law on automated decision-making technology, effective January 2027. The CFPB withdrew its guidance on adverse action for algorithmic credit decisions, although the requirement in ECOA and Regulation B to state specific reasons still stands.
 
-You cannot fix the governance failure without fixing the infrastructure failure first. A replay architecture requires a model registry, a decision record layer, and a context capture system — all of which depend on the platform engineering infrastructure that most organizations have not built. The governance framework is built on the platform. If the platform does not exist, the governance framework is a document without a foundation.
+Many institutions will read this as permission to slow down. I read it as a transfer of responsibility. When the supervisory framework is silent on how agentic systems should be governed, every institution running them is writing its own standard, and it will be asked to defend that standard later, without having had a rulebook to point to. The institutions with complete decision records will shape what the next guidance says. The ones without them will be shaped by it.
 
-You cannot fix the organizational failure without fixing the infrastructure failure first. An engineering organization designed around domain judgment and agent orchestration requires a service registry, a policy engine, a deployment gate, and an observability stack to function. These are not organizational abstractions — they are the concrete infrastructure that makes high-autonomy, high-accountability engineering teams operable. The organization is built on the platform. If the platform does not exist, the operating model is an aspiration without a substrate.
+**Agents now act.** In May, agents mostly drafted code and humans shipped it. Today agents open pull requests, change configuration and call production APIs. The Model Context Protocol hardened its authorization model in July, OWASP ranks identity and privilege abuse among the top three agentic risks, and NIST has opened a project on identity for software agents. The governance question has grown from "show me exactly what happened" to include "show me who allowed it to happen."
 
-And you cannot build the platform without the organizational design that prioritizes it. Platform engineering in regulated industries is not a technology investment — it is a leadership decision. The leader who cannot make the case for platform-first investment, who cannot hold the governance line against deployment pressure, who cannot hire the talent density required to build and operate a mature platform — that leader will not build the platform regardless of how correct the strategy is. The platform is built by the organization. If the organization is not designed for it, the platform will not get built.
+**The portfolio produced evidence I did not expect.** Building and running the tools in this portfolio surfaced failures that no architecture diagram would have shown: a licensing check that passed forty-four repositories containing no license, a nightly regulatory agent that kept citing rescinded guidance for seven months, model integrations that went silent when their providers withdrew the models, and continuous integration that stayed red for months without anyone noticing. Each one is documented and fixed in public. Together they changed how I think about governance, and that change runs through all three documents.
 
-The sequence is not arbitrary. It is load-bearing.
+---
 
+## The Three Failures Still Hold, With Sharper Edges
+
+**The infrastructure failure.** Institutions are still deploying AI on infrastructure that was never built for it: compliance controls written as prose that no agent can evaluate, change processes measured in days, pipelines without automated policy enforcement, and audit trails assembled by hand. What I would add now is identity. An agent that can act needs an identity the platform issues, scopes and records. Most platforms have none to give it, so agents borrow a human's credentials or a shared service token, and accountability goes with them.
+
+**The organizational failure.** Engineering organizations built on the assumptions that output scales with headcount and that compliance lives at the boundary cannot run agentic delivery. That remains true. What has sharpened is the shape of the work. The highest-value engineering activity is turning intent into specifications that agents execute inside a governed harness, then judging the result. Organizations that bolt agents onto their existing process get faster at producing the same output. Organizations that redesign the work around intent get different output.
+
+**The governance failure.** Every consequential AI decision will eventually be examined by a regulator, a plaintiff's attorney, a board or an acquirer. The institution must be able to reconstruct it. That demand has not softened with the regulatory retreat, because litigation and acquisition diligence do not wait for guidance. What I underweighted in May is durability. A governance control that works on the day it ships and decays quietly afterward is worse than no control, because it produces confidence without evidence.
+
+---
+
+## The Sequence Holds, and Durability Joins It
+
+The three failures still have to be addressed in order, and the order still matters.
+
+Governance depends on the platform. A replay architecture needs a model registry, a decision record layer, context capture and now an identity layer for agents, all of which are platform capabilities. Without the platform, a governance framework is a document.
+
+The operating model depends on the platform. Small, high-autonomy teams governing large numbers of agents need a service registry, a policy engine, a deployment gate and observability that covers agents as well as services. Without them the operating model is an aspiration.
+
+The platform depends on the operating model. Building it is a leadership decision about funding, talent density and holding the governance line under delivery pressure. A leader who cannot make that case will not get the platform built, however sound the strategy.
+
+```
     Platform infrastructure
-        enables the organizational model
+        enables the operating model
         enables the governance framework
-        enables AI deployment at scale
+        enables AI in production at scale
 
-    Without the platform, the org model is aspirational.
-    Without the org model, the platform is not built.
-    Without the governance framework, the platform creates invisible liability.
-    All three, in sequence, create the compounding advantage.
+    Without the platform, the operating model is aspirational.
+    Without the operating model, the platform does not get built.
+    Without governance, the platform creates invisible liability.
+    Without durability, all three decay after launch.
+```
 
----
-
-## What Each Document Covers
-
-**Platform First: Why the AI Winners in Regulated Industries Will Be Built on Standard Engineering** makes the infrastructure argument. AI inference costs are declining 10x annually — the model is not the advantage. The durable advantage is the organizational capability to deploy AI responsibly in a regulated environment. That capability requires machine-readable compliance controls, automated change governance, and a platform engineering layer that was never optional and does not get replaced by AI — it is the prerequisite for AI. The organizations that build this infrastructure now will deploy their tenth AI use case at a fraction of the cost of a competitor attempting their first. The organizations that do not will be structurally unable to operate at the pace their AI-enabled competitors set.
-
-**The Engineering Operating Model for the Agentic Era** makes the organizational argument. AI makes smarter people smarter, faster — which means talent density is the only engineering metric that matters. AI makes it easier to be a bad actor faster — which means attribution must be a first-class design requirement, not an audit afterthought. Engineers will become the new product managers — which means domain judgment is the new core engineering skill, not technical execution. The operating model describes how to hire for this, how to structure teams around it, how to manage the transition for the workforce that is already there, and why the combination of talent density, encoded compliance infrastructure, and stable domain-aligned teams creates a compounding organizational moat that competitors cannot replicate quickly.
-
-**AI Governance in Regulated Industries: The Replay Imperative** makes the governance argument. 1:1 replay is paramount to staying in business. Every AI decision must be reconstructable from four components: the exact input state, the exact model identity, the exact inference parameters, and the complete raw output. The regulator, the plaintiff's attorney, the board, and the acquirer will all demand this record. The organization that cannot produce it is not in a compliance problem — it is in an existential one. The governance framework describes the four-layer architecture required, the organizational model for implementing it, the triage framework for resource-constrained institutions, and the cost of the investment framed against the cost of the alternative.
+The last line is new. It is the lesson of the past seven months.
 
 ---
 
-## The Organization That Has Done All Three
+## Controls Decay Unless Someone Proves They Work
 
-It is worth describing what the organization that has built all three looks like in 2028 — because that picture is the destination that makes the journey legible.
+Every control I built for this portfolio was correct on the day it shipped. Several were wrong within months, and nothing told me.
 
-It is a smaller engineering organization than its predecessors. Not smaller because it is under-resourced, but smaller because each engineer is operating at dramatically higher leverage — orchestrating agent workflows that produce output at a scale that would have required ten engineers three years earlier. The team is expensive per person and exceptional by design. It does not grow through headcount; it grows through capability.
+The regulatory tracker published a confident daily digest for seven months. Its relevance filter matched "AI" inside ordinary words, and its recency window was never applied. Whenever it ran without a language model it filled the gap from a fixed list of sentences, one of which cited SR 11-7, rescinded more than three weeks before the tracker's first issue. It ran without a model every night: no key was configured, and the free model it named had since been withdrawn by its provider. Every component reported success.
 
-It deploys AI faster than any competitor in its regulatory peer group. Not because it takes more risk, but because the governance infrastructure exists before the use case does. A new AI system does not require a new compliance review, a new audit trail design, or a new change management process. It inherits all three from the platform that was built first. The time from AI use case identification to production deployment is measured in weeks, not quarters.
+The same pattern appeared elsewhere: a license check that never read the file, a team-health metric that was a fixed fraction of another metric, and live tools showing visitors prepared text without saying so. All of them looked like working software.
 
-It passes regulatory examinations with a completeness that examiners remark on. Not because it has more compliance staff, but because the evidence is generated automatically by the systems themselves. The audit package for any AI system can be produced in hours rather than weeks. The decision record for any consequential AI decision can be replayed on demand. The governance function spends its time on policy design and verification rather than evidence assembly.
+Four properties decide whether a control is still working eighteen months after launch, and none of them show up on an architecture diagram:
 
-It attracts talent that cannot be hired by competitors. Exceptional engineers choose this organization not because it pays the most — though it pays well — but because the work is more interesting, the team is more capable, and the standards are higher. The talent density flywheel, once established, is self-reinforcing in a way that cannot be bought.
+- **It fails loudly.** A fallback is labeled as a fallback, an empty source is named in the output, and a degraded run says it is degraded.
+- **It measures the property, not the artifact.** A file existing is not a license. A digest being published is not a regulatory signal.
+- **No single dependency is load-bearing.** Model providers withdraw models without notice. Routing across available models, and recording which one answered, is the minimum.
+- **It is exercised against reality on a schedule.** A replay drill, a restore drill or a citation check against current guidance finds decay before an examiner does.
 
-And it compounds. Every new AI use case is cheaper to deploy than the last. Every new engineer is more productive than their predecessor because the platform they inherit is more capable. Every regulatory examination strengthens the governance record rather than revealing gaps. The advantage is not linear — it widens with every quarter that passes.
+These are platform capabilities, and they belong in the governance framework. This version adds them to both.
 
 ---
 
-## Where to Start
+## The Organization That Gets This Right Looks Different by 2028
 
-The integrated strategy can feel overwhelming as a complete picture. It is not meant to be built all at once. The sequence described above is also the implementation sequence.
+By 2028 the organization that built all three runs a smaller, denser engineering team whose engineers spend their time on intent, judgment and verification instead of typing code. Agents carry out the work inside a harness that applies the institution's own reference architectures, standards and test gates automatically, whichever vendor supplies the harness itself, and every agent acts under an identity the platform issued and can revoke.
 
-**Start with the platform.** The deployment gate is the highest-friction, highest-value target. Automate the CAB package. Encode one compliance control. Generate the first audit trail automatically. This single action demonstrates the platform argument in a form the organization can experience directly — and it creates the foundation that everything else builds on.
+A new AI use case inherits its compliance review, audit trail, identity model and deployment gate from the platform, so it reaches production in weeks. Examination packages are generated by the systems, any consequential decision can be reconstructed on request, including the authority an agent acted under, and the governance team spends its time on policy and testing instead of assembling evidence. When the guidance SR 26-2 deferred arrives, this institution will have been operating above it for two years, and each new use case will cost less than the last.
 
-**Build the organizational model in parallel.** Stop backfilling open roles. Raise the hiring bar. State the non-negotiables publicly. Restructure one team around domain alignment. These four actions in the first 90 days do not complete the organizational transformation — they make it credible, which is the only thing that allows it to continue.
+---
 
-**Implement the governance architecture for highest-consequence systems first.** The model registry costs two to four weeks of engineering effort and closes the most universal replay gap immediately. The decision record layer for the highest-consequence system follows. The replay drill before the first examination comes after.
+## Three Moves, and the Measures That Prove Them
 
-The full journey from first platform investment to the organization described above is 24 to 36 months. The organizations that start today are the ones that arrive in 2028. The organizations that wait for a cleaner moment, a less pressured quarter, or a more certain regulatory environment are deferring a transformation that will be more expensive and more urgent every quarter they delay.
+**Start with the platform, and include identity.** The deployment gate is still the highest-value first target: automate the change package, encode one control, and generate the first audit trail automatically. In the same quarter, give agents their own identities. Retire shared tokens and human credentials used by automation, and record the agent and the authorizing human separately on every consequential action.
 
-The model will not save you. The platform will — if you build it before you need it.
+**Build the operating model in parallel.** Stop backfilling every open role. Raise the hiring bar. Publish the non-negotiables. Restructure one team around a business domain and have it deliver one outcome from written intent through an agentic harness, end to end.
+
+**Govern the highest-consequence systems first, and make the controls durable.** Stand up the model registry and the decision record layer for the most consequential system. Then schedule the drills that keep them honest: a monthly replay drill, a quarterly restore drill and a recurring check of every cited regulation against current guidance.
+
+**Measure it.** Five measures show whether this is working: the elapsed time and governance cost to bring each new AI use case to production, the time to produce a complete examination package, the replay drill pass rate, change failure rate and rework rate across agent-produced change, and the number of controls with a durability check that ran on schedule. Each should improve quarter over quarter. If the first two are not falling after a year, the platform is not being reused and the plan needs to change.
+
+The full path from first platform investment to the organization described above is 24 to 36 months. The regulatory retreat has not shortened it. It has only removed the external deadline, which means the institutions that move now will be setting the standard rather than catching up to one.
+
+The model will not save you. A platform built before you need it, and kept honest after you ship it, will.
 
 ---
 
@@ -94,10 +107,20 @@ The model will not save you. The platform will — if you build it before you ne
 
 | Document | The argument |
 |----------|-------------|
-| [Platform First](https://github.com/brianpelow/platform-engineering-thesis) | Why platform engineering is the prerequisite for AI in regulated industries |
+| [Platform First](https://github.com/brianpelow/platform-engineering-thesis) | Platform engineering is the prerequisite for AI in regulated industries |
 | [Engineering Operating Model](https://github.com/brianpelow/engineering-operating-model) | How to build and lead the organization that executes the strategy |
-| [AI Governance Framework](https://github.com/brianpelow/ai-governance-framework) | How to govern AI systems so every decision can be replayed and defended |
+| [AI Governance Framework](https://github.com/brianpelow/ai-governance-framework) | How to govern AI so every decision can be reconstructed, defended and attributed |
 
 ---
 
-*Brian Pelow is an engineering leader specializing in platform engineering, agentic systems, and regulated industry transformation. All referenced portfolio work is available at github.com/brianpelow.*
+## Changes in Version 2.0
+
+- Replaced references to SR 11-7 with SR 26-2 / OCC Bulletin 2026-13 and its exclusion of generative and agentic AI; added the EU Digital Omnibus dates, the Colorado replacement law and the withdrawal of CFPB adverse action guidance.
+- Added agent identity to the infrastructure failure and to the first steps.
+- Reframed the organizational failure around intent-driven, end-to-end agentic delivery.
+- Added control durability as the fourth condition in the sequence, drawn from failures found and fixed in this portfolio.
+- Removed the unsourced headline statistics from the opening; the sourced figures remain in the thesis.
+
+---
+
+*Brian Pelow is an engineering leader specializing in platform engineering, agentic systems and regulated industry transformation. All referenced portfolio work is available at github.com/brianpelow.*
