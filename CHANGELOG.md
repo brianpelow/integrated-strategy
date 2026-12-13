@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Tests on the published document, a security policy, and ADR 0001 recording why revisions are versioned.
+
 ## [2.0.0] - 2026-12-13
 
 ### Changed

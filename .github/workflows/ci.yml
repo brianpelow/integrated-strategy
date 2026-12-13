@@ -14,3 +14,10 @@ jobs:
           test -f STRATEGY.md || exit 1
           test -f README.md || exit 1
           echo 'All required files present'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: |
+          pip install pytest
+          python -m pytest -q tests
